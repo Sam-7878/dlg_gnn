@@ -14,7 +14,7 @@ import numpy as np
 
 from a29_common import EVIDENCE_TAG, LOCAL, REV, RESULTS, ROOT, read_json
 
-A28 = ROOT / 'projects/benchmark/paper/a28/applsci/DLG-Benchmark_A28_AppliedSciences.tex'
+A28 = ROOT / 'projects/benchmark/papers/a28/applsci/DLG-Benchmark_A28_AppliedSciences.tex'
 FIG = {
     'fig_ap_lift.pdf': RESULTS / 'figures/fig_ap_lift.pdf',
     'fig_support_matrix.pdf': RESULTS / 'figures/fig_support_matrix.pdf',
@@ -1022,7 +1022,7 @@ def key_findings(dv, sc, gtxt):
 
 # ---------------------------------------------------------------- sections, figures, appendix
 def sections():
-    text = (ROOT / 'projects/benchmark/paper/a29/template/sections.tex').read_text()
+    text = (ROOT / 'projects/benchmark/papers/a29/template/sections.tex').read_text()
     return {m.group(1): m.group(2).strip() for m in re.finditer(r'%%% BEGIN (\w+)\n(.*?)%%% END', text, re.S)}
 
 
@@ -1036,7 +1036,7 @@ def figures():
         alt.parent.mkdir(parents=True, exist_ok=True)
         if name == 'fig_support_matrix.pdf':  # draft fallback: frozen A28 matrix until the A29 annotation exists
             import zipfile
-            with zipfile.ZipFile(ROOT / 'projects/benchmark/paper/a28/applsci/source_bundle.zip') as z:
+            with zipfile.ZipFile(ROOT / 'projects/benchmark/papers/a28/applsci/source_bundle.zip') as z:
                 alt.write_bytes(z.read('figures/fig_support_matrix.pdf'))
             pending('fig_support_matrix (A28 fallback)')
         else:

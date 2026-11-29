@@ -20,7 +20,7 @@ import datetime
 
 from a29_common import EVIDENCE_TAG, FREEZE_DATE, PAPER_OUT, PUB_OUT, REV, ROOT, dump
 
-PAPER = ROOT / 'projects/benchmark/paper'
+PAPER = ROOT / 'projects/benchmark/papers'
 TPL = PAPER / 'a29/template'
 A28 = PAPER / 'a28/applsci/DLG-Benchmark_A28_AppliedSciences.tex'
 A28P = PAPER / 'a28/preprints/DLG-Benchmark_A28_Preprints.tex'

@@ -13,7 +13,7 @@
 | Supplement (공통) | `projects/tds/submission/{preprints,applsci}/324/supplement.pdf` | 8쪽, 두 venue에서 바이트 동일 |
 | 소스 ZIP | `preprint_source.zip`, `mdpi_source.zip` | 압축을 푼 깨끗한 폴더에서 단독 컴파일 확인 |
 | Cover letter 초안 | `projects/tds/submission/applsci/324/cover_letter.md` | Preprint DOI·Zenodo DOI·추천 심사자는 자리표시로 둠 |
-| 원고 소스 | `projects/tds/paper/submission_324/common/` (공통), `venues/` (템플릿) | paper/는 git 제외 영역 |
+| 원고 소스 | `projects/tds/papers/submission_324/common/` (공통), `venues/` (템플릿) | paper/는 git 제외 영역 |
 | 빌드·QA 스크립트 | `projects/tds/scripts/revision324/{build.py,qa.py,README.md}` | |
 | 빌드 영수증·QA | `projects/tds/reports/324/{build_receipt.json,qa.json}` | QA 35개 항목 전부 PASS |
 
@@ -85,3 +85,12 @@
 - 원고가 2~3쪽 늘었다(용어표, Figure 1, Discussion 확장). MDPI Article에는 쪽수 제한이 없다.
 - Figure 1은 개략도(not to scale)다. 수치 라벨(2.93%, 56.99%, 56.16%, 19 h)은 본문 표와 같다.
 - "One plausible reading, which we did not test" 문장(Discussion, detector 단락)은 검증하지 않은 해석임을 명시한 문장이다. 원치 않으면 삭제해도 논증에는 영향이 없다.
+
+## 6. 한국어판 (2026-11-29 추가)
+
+- PDF: `projects/tds/papers/submission_324/korean/TDS_R324_korean.pdf` (27쪽; 사본 `docs/work_reports/tds/324/TDS_R324_korean.pdf`)
+- 범위: 초록, 본문, 선언문(저자 기여·연구비·데이터 가용성 등)을 번역했다. 그림, 표(용어표 포함), 수식, 참고문헌, 약어표는 영문 그대로 두었다. 내부 검토용 참고 번역본이며 투고용이 아니다.
+- 빌드: `python scripts/revision324/build_korean.py` (영문 `build.py` 실행 뒤). 컴파일 전에 그림·표·수식·`\input` 22개 블록이 영문 본문과 바이트 단위로 같은지, label/ref/cite/Supplement 표 참조 키가 같은지 확인한다. 영문 본문의 모든 수치가 한국어 본문에도 있는지도 대조하며, 누락은 0건이다.
+- 용어: prevalence → 양성 비율, archived/seven-day cohort → 아카이브 코호트/7일 코호트, AP lift → AP 향상분, review budget → 검토 예산. cutoff는 원어를 그대로 쓴다.
+- 영문 원고를 고치면 `korean/manuscript_body_ko.tex`도 같이 고쳐야 한다. 그림·표·참조가 어긋나면 빌드가 멈춘다.
+- 함께 처리한 것: 사용자가 `paper/`를 `papers/`로 이름을 바꾸면서 `scripts/revision324/{build.py,qa.py,README.md}`의 경로가 깨져 있었다. 경로를 고친 뒤 영문판을 재빌드했고, PDF가 바이트 단위로 같으며 QA도 통과함을 확인했다.

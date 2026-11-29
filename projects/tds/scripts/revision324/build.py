@@ -4,8 +4,8 @@ Usage (from anywhere):
     python scripts/revision324/build.py            # review build (DOI placeholder allowed)
     python scripts/revision324/build.py --final    # refuses while the DOI placeholder remains
 
-Sources: paper/submission_324/common (shared, byte-identical in both venues)
-         paper/submission_324/venues/{preprints,applsci} (template wrappers only)
+Sources: papers/submission_324/common (shared, byte-identical in both venues)
+         papers/submission_324/venues/{preprints,applsci} (template wrappers only)
 Outputs: submission/{preprints,applsci}/324/  (PDFs, source ZIP, metadata.json)
          reports/324/build_receipt.json and *_build.log
 """
@@ -21,7 +21,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 PROJECT = Path(__file__).resolve().parents[2]
-PAPER = PROJECT / 'paper/submission_324'
+PAPER = PROJECT / 'papers/submission_324'
 COMMON = PAPER / 'common'
 REPORTS = PROJECT / 'reports/324'
 PLACEHOLDER = 'DOI-PLACEHOLDER'

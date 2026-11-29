@@ -56,6 +56,9 @@ _res/
 /tests/mock/
 /docs/work_reports/
 
+projects/*/papers/
+projects/*/submission/
+
 # Historical archives: expose the small publication/provenance tier.
 /archive/*
 !/archive/benchmark/

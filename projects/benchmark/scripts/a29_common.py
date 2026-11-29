@@ -33,7 +33,7 @@ MODELS7 = ['DOMINANT', 'AnomalyDAE', 'CoLA', 'GADNR', 'OCGNN', 'DLG-Base', 'DLG-
 REV = 'a30'
 FREEZE_DATE = '2026-11-26'
 EVIDENCE_TAG = f'benchmark-{REV}-evidence-{FREEZE_DATE}-r1'
-PAPER_OUT = ROOT / 'projects/benchmark/paper' / REV            # built manuscripts of this release
+PAPER_OUT = ROOT / 'projects/benchmark/papers' / REV            # built manuscripts of this release
 PUB_OUT = ROOT / 'projects/benchmark/publication' / REV        # QA, hash lists, sign-off of this release
 
 for p in (RESULTS, LOCAL):

@@ -15,8 +15,8 @@ CC BY 4.0 and submission to Applied Sciences, Special Issue C67H3U9QGT.
 
 | Author | Written approval (yes/no) | Date (YYYY-MM-DD) | Approved list SHA-256 |
 | --- | --- | --- | --- |
-| Seong-Su Park | | | `aef8af5c38348b3ed2fd18275c01dd9764f675a8708ab430313d36a236bcbd29` |
-| Ki-Hyung Kim, corresponding author | | | `aef8af5c38348b3ed2fd18275c01dd9764f675a8708ab430313d36a236bcbd29` |
+| Seong-Su Park | | | `04d9352bb97c404a89d1f5ecc33fd6a86508a3475dea7041f2a7fa8ff1c00963` |
+| Ki-Hyung Kim, corresponding author | | | `04d9352bb97c404a89d1f5ecc33fd6a86508a3475dea7041f2a7fa8ff1c00963` |
 
 ## Stage 2 — cover letter (corresponding author, just before the SuSy submission)
 

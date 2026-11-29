@@ -11,7 +11,7 @@ from pathlib import Path
 import pandas as pd
 
 PROJECT = Path(__file__).resolve().parents[2]
-COMMON = PROJECT / 'paper/submission_324/common'
+COMMON = PROJECT / 'papers/submission_324/common'
 RESULTS = PROJECT / 'results'
 checks = {}
 
@@ -26,7 +26,7 @@ def strip_comments(text):
 
 sources = {p.relative_to(COMMON).as_posix(): strip_comments(p.read_text()) for p in COMMON.rglob('*.tex')
            if p.name != 'supplement_refs.tex'}
-venues = {p.name: strip_comments(p.read_text()) for p in (PROJECT / 'paper/submission_324/venues').glob('*/*.tex')}
+venues = {p.name: strip_comments(p.read_text()) for p in (PROJECT / 'papers/submission_324/venues').glob('*/*.tex')}
 alltext = '\n'.join(list(sources.values()) + list(venues.values()))
 body = sources['manuscript_body.tex']
 abstract = (COMMON / 'abstract.txt').read_text()

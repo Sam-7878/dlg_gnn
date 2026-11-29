@@ -13,7 +13,7 @@ import numpy as np
 
 from a29_common import LOCAL, RESULTS, ROOT, read_json
 
-A28 = ROOT / 'projects/benchmark/paper/a28/applsci/DLG-Benchmark_A28_AppliedSciences.tex'
+A28 = ROOT / 'projects/benchmark/papers/a28/applsci/DLG-Benchmark_A28_AppliedSciences.tex'
 OUT = RESULTS / 'figures'
 OUT.mkdir(parents=True, exist_ok=True)
 MODELS = ['DOMINANT', 'AnomalyDAE', 'CoLA', 'GADNR', 'OCGNN', 'DLG-Base', 'DLG-Aug']

@@ -1,7 +1,7 @@
 {
   "release": "a30",
   "freeze_date": "2026-11-26",
-  "manuscript_list_sha256": "aef8af5c38348b3ed2fd18275c01dd9764f675a8708ab430313d36a236bcbd29",
+  "manuscript_list_sha256": "04d9352bb97c404a89d1f5ecc33fd6a86508a3475dea7041f2a7fa8ff1c00963",
   "build": {
     "release": "a30",
     "freeze_date": "2026-11-26",
