@@ -182,7 +182,28 @@ def submission_docs(nums):
         assert '<<' not in text, re.findall(r'<<[A-Z_]+>>', text)
         (PAPER_OUT / name).write_text(text)
         out[name] = str((PAPER_OUT / name).relative_to(ROOT))
+    out.update(portal_metadata(nums))
     return out
+
+
+def portal_metadata(nums):
+    """Entry sheet for SuSy and Preprints.org (title, authors, abstract, summary, keywords), regenerated with every build."""
+    import a29_numbers
+    abstract = plain(fill(nums['ABSTRACT'], nums))
+    old = (PAPER / 'a29' / 'A29_PORTAL_METADATA.md').read_text()
+    authors = old[old.index('## Authors'):old.index('## Abstract')]
+    summary = (abstract + ' This version adds separate extension studies that do not change the primary results: a real-scale '
+               'check of the memory-saving loss against the standard dense loss, a GPU-memory sweep up to 200,000 nodes, checks and '
+               'equal-budget tuning of the weakest baselines, an uncapped retry of the GADNR cells, five further graphs with real '
+               'anomaly labels, and supervised reference lines. Failed runs are reported with their cause rather than removed.')
+    kw = a29_numbers.KEYWORDS.rstrip('.').replace('; ', ', ')
+    name = f'{REV.upper()}_PORTAL_METADATA.md'
+    (PAPER_OUT / name).write_text(
+        f'# {REV.upper()} Portal Entry Sheet (MDPI SuSy & Preprints.org)\n\n## Article Title\n\n{TITLE}\n\n{authors}'
+        f'## Abstract for Applied Sciences SuSy and Preprints.org\n\n{abstract}\n\n## Editorial Office summary\n\n{summary}\n\n'
+        '## Special Issue\n\nApplied Sciences, Special Issue "Machine Learning and Its Application for Anomaly Detection" '
+        f'(C67H3U9QGT); deadline 31 December 2026.\n\n## Keywords\n\n{kw}\n\nFunding identifier: `IITP-2026-RS-2021-II211835`.\n')
+    return {name: str((PAPER_OUT / name).relative_to(ROOT))}
 
 
 def main(compile_pdf=True, final=False):

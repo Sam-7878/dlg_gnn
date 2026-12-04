@@ -927,8 +927,7 @@ def real_story(runs, gains):
     kf = ('On five further graphs with real labels and their own edges, graph detectors clearly beat feature-only detectors on '
           'two (Weibo and Tolokers), no detector beat random ranking on Reddit, and on the two review-fraud graphs (Amazon and '
           'YelpChi) the feature-only Isolation Forest was best.')
-    ab = ('on five further graphs with real labels the edges helped on two, while a detector ignoring the edges did best on '
-          'two others.')
+    ab = 'on five real-label graphs the edges helped on two while a feature-only detector won on two.'
     return {'REAL_TEXT': text, 'KF_REAL': kf, 'ABS_REAL': ab}
 
 
@@ -983,23 +982,23 @@ def sup_numbers():
 
 
 # ---------------------------------------------------------------- abstract and key findings
-ABSTRACT = (
-    'Graph neural networks are often proposed for detecting fraud and cyberattacks without labels. Users need to know '
-    'whether a detector will run on their graph and whether its top alerts contain real anomalies. We test seven '
-    'unsupervised detectors, including two configurations of our Decoupled Local-to-Global graph neural network (DLG-GNN), '
-    'on 13 graphs from finance, blockchain and other domains plus an enterprise login graph. Of 91 detector--graph pairs, 84 '
-    'completed; all seven failures involved two detectors whose memory or preprocessing cost grew quickly with graph size. '
-    'Computing a common reconstruction loss without the node-by-node matrix scales well: <<ABS_EXACT>> Detection quality depended more '
-    'on the graph than on the detector. On the Elliptic and DGraphFin financial graphs, all detectors ranked near '
-    'random, although a supervised model predicted Elliptic labels well. The three reconstruction detectors led on average '
-    'but were statistically indistinguishable, and <<ABS_REAL>> Detector choice should therefore test memory feasibility '
-    'and top-alert precision on the target graph.')
+ABSTRACT = (  # revised 2026-12-04: purpose and the three contributions stated explicitly (same content, <= 200 words)
+    'Graph neural networks are often proposed to detect fraud and cyberattacks without labels, but users need to know two '
+    'things: whether a detector runs on their graph and whether its top alerts contain real anomalies. Our benchmark answers '
+    'both and reports every failed run with its cause. We ran seven unsupervised detectors, including two configurations of '
+    'our Decoupled Local-to-Global graph neural network (DLG-GNN), on 13 graphs from finance, blockchain and other domains '
+    'plus an enterprise authentication graph. Of 91 detector--graph pairs, 84 completed; all seven failures involved two '
+    'detectors whose memory or preprocessing cost grew quickly with graph size. Our memory-saving implementation of a common '
+    'reconstruction loss <<ABS_EXACT>> Detection quality depended more on the graph than on the detector: on Elliptic and '
+    'DGraphFin all detectors ranked near random, although a supervised model predicted Elliptic labels well. The three '
+    'reconstruction detectors led but were statistically indistinguishable, weak baselines partly reflected their PyGOD '
+    'implementations, and <<ABS_REAL>> Teams should test memory feasibility and top-alert precision on the target graph.')
 
 
 def exact_abstract(dv, sc):
     if 'pending' in (dv['DVG_TEXT'] + sc['SCALING_TEXT']).lower():
         return pending('ABS_EXACT')
-    return (f'on {NUMWORD.get(int(dv["DVG_NG"]), dv["DVG_NG"])} benchmark graphs it matched the standard loss and top alerts, '
+    return (f'matched the standard loss and top alerts on {NUMWORD.get(int(dv["DVG_NG"]), dv["DVG_NG"])} benchmark graphs, '
             'with memory growing roughly in proportion to graph size.')
 
 

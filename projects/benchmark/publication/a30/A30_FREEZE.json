@@ -1,26 +1,27 @@
 {
   "release": "a30",
-  "freeze_date": "2026-11-26",
-  "manuscript_list_sha256": "04d9352bb97c404a89d1f5ecc33fd6a86508a3475dea7041f2a7fa8ff1c00963",
+  "freeze_date": "2026-12-04",
+  "manuscript_list_sha256": "5ac06fefde46df8d69188dffd14d13100fb9d13605ed6417aab02d87eb18de2c",
   "build": {
     "release": "a30",
-    "freeze_date": "2026-11-26",
-    "source_date_epoch": "1795651200",
+    "freeze_date": "2026-12-04",
+    "source_date_epoch": "1796342400",
     "final": true,
     "pending": [],
-    "abstract_words": 197,
+    "abstract_words": 200,
     "submission_docs": {
-      "COVER_LETTER_A30.md": "projects/benchmark/paper/a30/COVER_LETTER_A30.md",
-      "SI_EDITOR_INQUIRY_A30.md": "projects/benchmark/paper/a30/SI_EDITOR_INQUIRY_A30.md"
+      "COVER_LETTER_A30.md": "projects/benchmark/papers/a30/COVER_LETTER_A30.md",
+      "SI_EDITOR_INQUIRY_A30.md": "projects/benchmark/papers/a30/SI_EDITOR_INQUIRY_A30.md",
+      "A30_PORTAL_METADATA.md": "projects/benchmark/papers/a30/A30_PORTAL_METADATA.md"
     },
     "applsci": {
-      "pdf_sha256": "11590432ec49c231cd79801267d3d96a1e44b4c00b0a672a530aa5218c75e65c",
+      "pdf_sha256": "706f829bb71a2f1175fe3eadc6a76705b627f84dadb65fa954318a07acccb171",
       "byte_identical_rebuilds": true,
       "warnings": [],
       "pages": 33
     },
     "preprints": {
-      "pdf_sha256": "6f584ea720282cd16adc4e6f8d6f52f08ac43c05a38a817cd59e62192a11c5ac",
+      "pdf_sha256": "ea8e0ef669fb27b5d7e00981738232e7261dc0957b57872ee8cde307e6adbd5f",
       "byte_identical_rebuilds": true,
       "warnings": [],
       "pages": 36

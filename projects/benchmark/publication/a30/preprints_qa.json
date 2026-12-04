@@ -1,5 +1,5 @@
 {
-  "pdf_sha256": "6f584ea720282cd16adc4e6f8d6f52f08ac43c05a38a817cd59e62192a11c5ac",
+  "pdf_sha256": "ea8e0ef669fb27b5d7e00981738232e7261dc0957b57872ee8cde307e6adbd5f",
   "pages": 36,
   "page_map": {
     "Figure 1": 5,
@@ -72,7 +72,7 @@
   },
   "a28_tables_all_identical": true,
   "abstract_has_no_pending": true,
-  "pdf_creation_date": "2026-11-26T00:00:00Z",
+  "pdf_creation_date": "2026-12-04T00:00:00Z",
   "date_shown_on_page1": true,
   "pdf_date_matches_freeze": true
 }

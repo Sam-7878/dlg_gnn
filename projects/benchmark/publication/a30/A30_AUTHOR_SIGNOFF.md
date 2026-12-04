@@ -1,6 +1,6 @@
 # A30 author approval
 
-Release A30, frozen 2026-11-26. The SHA-256 values below are written by `scripts/a29_finalize.py`; do not edit them by hand.
+Release A30, frozen 2026-12-04. The SHA-256 values below are written by `scripts/a29_finalize.py`; do not edit them by hand.
 Fill in only the approval and date columns. `python a29_finalize.py verify` checks every signed row against the actual files
 (hash of the approved list = actual hash, date no later than the day of the check). If any listed file changes, its hash list
 changes and the approval must be renewed. Rows that turn out to be wrong are kept and marked "superseded", never deleted.
@@ -15,8 +15,8 @@ CC BY 4.0 and submission to Applied Sciences, Special Issue C67H3U9QGT.
 
 | Author | Written approval (yes/no) | Date (YYYY-MM-DD) | Approved list SHA-256 |
 | --- | --- | --- | --- |
-| Seong-Su Park | | | `04d9352bb97c404a89d1f5ecc33fd6a86508a3475dea7041f2a7fa8ff1c00963` |
-| Ki-Hyung Kim, corresponding author | | | `04d9352bb97c404a89d1f5ecc33fd6a86508a3475dea7041f2a7fa8ff1c00963` |
+| Seong-Su Park | | | `5ac06fefde46df8d69188dffd14d13100fb9d13605ed6417aab02d87eb18de2c` |
+| Ki-Hyung Kim, corresponding author | | | `5ac06fefde46df8d69188dffd14d13100fb9d13605ed6417aab02d87eb18de2c` |
 
 ## Stage 2 — cover letter (corresponding author, just before the SuSy submission)
 

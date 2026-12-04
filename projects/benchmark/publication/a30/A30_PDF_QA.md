@@ -1,6 +1,6 @@
 # A30 PDF quality assurance
 
-Both source bundles produced byte-identical PDFs in two fresh builds at fixed epoch 1795651200 (2026-11-26, the freeze date; the PDF dates match it). The final builds showed zero overfull boxes, undefined references, oversized floats or leftover placeholders. Each variant has 11 main tables, 6 figures and 22 appendix tables, in order. The 19 tables carried over from A28 are identical to the A28 source apart from the part notes in two captions.
+Both source bundles produced byte-identical PDFs in two fresh builds at fixed epoch 1796342400 (2026-12-04, the freeze date; the PDF dates match it). The final builds showed zero overfull boxes, undefined references, oversized floats or leftover placeholders. Each variant has 11 main tables, 6 figures and 22 appendix tables, in order. The 19 tables carried over from A28 are identical to the A28 source apart from the part notes in two captions.
 
 | Artifact | Preprints page | Applied Sciences page |
 |---|---:|---:|
@@ -44,8 +44,8 @@ Both source bundles produced byte-identical PDFs in two fresh builds at fixed ep
 | Figure 5 | 14 | 13 |
 | Figure 6 | 17 | 17 |
 
-Preprints PDF has 36 pages and SHA-256 `6f584ea720282cd16adc4e6f8d6f52f08ac43c05a38a817cd59e62192a11c5ac`.
+Preprints PDF has 36 pages and SHA-256 `ea8e0ef669fb27b5d7e00981738232e7261dc0957b57872ee8cde307e6adbd5f`.
 
-Applied Sciences PDF has 33 pages and SHA-256 `11590432ec49c231cd79801267d3d96a1e44b4c00b0a672a530aa5218c75e65c`.
+Applied Sciences PDF has 33 pages and SHA-256 `706f829bb71a2f1175fe3eadc6a76705b627f84dadb65fa954318a07acccb171`.
 
 [Manuscript hash list](A30_MANUSCRIPT_HASHES.sha256)
