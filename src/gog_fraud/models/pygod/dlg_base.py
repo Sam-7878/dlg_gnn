@@ -1,13 +1,18 @@
 """
 DLGBase - Core Neural Network Module for the DLG (Decoupled Local-to-Global) Detector
 
-Architecture:
-  1. Local Encoder (Level 1): GCN over k-hop ego-net subgraphs → local node embedding
-  2. Global Encoder (Level 2): GCN over the full graph using L1 embeddings → global node embedding
-  3. Feature Decoder: Reconstructs original node attributes from the fused embedding
-  4. Structure Decoder: Reconstructs adjacency via dot-product of embeddings
+Architecture (as implemented; docstring corrected in A31-D4, behaviour unchanged):
+  1. Local Encoder: GCN with num_layers // 2 layers on the full graph (same edge_index as the global encoder),
+     i.e. a shallow representation z_local. It does NOT operate on k-hop ego-net subgraphs.
+  2. Global Encoder: GCN with the remaining layers on the SAME graph, applied to z_local (no activation in
+     between, because PyG's GCN applies none after its last layer), i.e. a deeper representation z_global.
+  3. Fusion: z = sigmoid(alpha) * z_local + (1 - sigmoid(alpha)) * z_global with a learned scalar alpha
+     (initial alpha = 0.5, so the initial mix is sigmoid(0.5) ~ 0.62 on z_local).
+  4. Feature Decoder: GCN reconstructing the node attributes from z.
+  5. Structure Decoder: inner product z z^T (no GNN layer before it, unlike PyGOD's DOMINANT).
 
-Anomaly Score = α * ‖x - x̂‖² + (1-α) * ‖s - ŝ‖²  (per-node reconstruction error)
+Anomaly Score = weight * ||x - x_hat||_2 + (1 - weight) * ||s - s_hat||_2  (Euclidean norms, not squared;
+per-node reconstruction error; `weight` is unrelated to the fusion parameter alpha)
 """
 
 import math
@@ -36,14 +41,16 @@ class DLGBase(nn.Module):
     """
     Decoupled Local-to-Global Graph Neural Network (Base Module)
     
-    This module implements the core DLG architecture:
-    - A Local GCN encoder that captures neighborhood-level patterns
-    - A Global GCN encoder that captures graph-wide relational patterns
-    - Reconstruction decoders for both attributes and structure
+    This module implements the unsupervised DLG network used in the benchmark:
+    - a shallow GCN encoder (num_layers // 2 layers) giving z_local,
+    - a further GCN encoder on the same graph applied to z_local, giving the
+      deeper z_global (with the default 4 layers: 2-hop and 4-hop representations),
+    - a learned fusion of the two, and reconstruction decoders for attributes
+      (GCN) and structure (inner product).
     
-    The decoupled design allows DLG to separately model local anomalies
-    (unusual node attributes within their neighborhood) and global anomalies
-    (unusual structural patterns at the graph level).
+    "Local" and "global" therefore mean shallow and deep representations of the
+    same graph; the intended separation of local and global anomalies is a design
+    motivation, not a property enforced by the code (A31-D4 docstring correction).
     
     Parameters
     ----------
@@ -169,7 +176,7 @@ class DLGBase(nn.Module):
         """
         Compute per-node anomaly score as weighted reconstruction error.
         
-        Score = weight * ‖x - x̂‖² + (1-weight) * ‖s - ŝ‖²
+        Score = weight * ||x - x_hat||_2 + (1-weight) * ||s - s_hat||_2  (Euclidean norms, not squared)
         
         Parameters
         ----------

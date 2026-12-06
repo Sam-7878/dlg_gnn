@@ -1,0 +1,216 @@
+{
+ "reference_input_dim_F": 1433,
+ "backbone": "gog_fraud.models.pygod.sparse_message.SparseFusedGCN (subclass of torch_geometric.nn.GCN)",
+ "DOMINANT": {
+  "class": "ExactDOMINANTBase(StableDOMINANTBase(pygod DOMINANTBase))",
+  "shared_encoder": {
+   "class": "SparseFusedGCN",
+   "layers": 2,
+   "in": 1433,
+   "out": 64,
+   "hidden": 64,
+   "act": "function",
+   "dropout": 0.0,
+   "norm": [
+    "Identity",
+    "Identity"
+   ]
+  },
+  "attr_decoder": {
+   "class": "SparseFusedGCN",
+   "layers": 2,
+   "in": 64,
+   "out": 1433,
+   "hidden": 64,
+   "act": "function",
+   "dropout": 0.0,
+   "norm": [
+    "Identity",
+    "Identity"
+   ]
+  },
+  "struct_decoder_gnn_before_inner_product": {
+   "class": "SparseFusedGCN",
+   "layers": 1,
+   "in": 64,
+   "out": 64,
+   "hidden": 64,
+   "act": "function",
+   "dropout": 0.0,
+   "norm": [
+    "Identity"
+   ]
+  },
+  "layer_split_rule": "pygod: encoder floor(L/2), attribute decoder ceil(L/2), structure decoder ceil(L/2)-1 GNN layers then Z Z^T",
+  "params_at_reference_F": 197401
+ },
+ "DLG-Base": {
+  "class": "ExactDLGBase(DLGBase)",
+  "local_encoder": {
+   "class": "SparseFusedGCN",
+   "layers": 2,
+   "in": 1433,
+   "out": 64,
+   "hidden": 64,
+   "act": "function",
+   "dropout": 0.0,
+   "norm": [
+    "Identity",
+    "Identity"
+   ]
+  },
+  "global_encoder": {
+   "class": "SparseFusedGCN",
+   "layers": 2,
+   "in": 64,
+   "out": 64,
+   "hidden": 64,
+   "act": "function",
+   "dropout": 0.0,
+   "norm": [
+    "Identity",
+    "Identity"
+   ]
+  },
+  "attr_decoder": {
+   "class": "SparseFusedGCN",
+   "layers": 2,
+   "in": 64,
+   "out": 1433,
+   "hidden": 64,
+   "act": "function",
+   "dropout": 0.0,
+   "norm": [
+    "Identity",
+    "Identity"
+   ]
+  },
+  "struct_decoder": "no GNN layer: inner product of the fused z",
+  "fusion": "z = sigmoid(alpha)*z_local + (1-sigmoid(alpha))*z_global, alpha a learned scalar",
+  "alpha_init": 0.5,
+  "sigmoid_alpha_init": 0.6225,
+  "same_edge_index_for_both_encoders": true,
+  "activation_between_local_and_global_encoder": "none (PyG GCN applies no activation after its last layer); verified in tests/benchmark/a31/test_dlg_structure_equivalence.py",
+  "params_at_reference_F": 201562
+ },
+ "DLG-Aug": {
+  "class": "ExactDLGFullBase(DLGFullBase) + SharedDLGFull._pretrain_level1",
+  "level1_encoder (pretrained 20 epochs, MSE to x via Linear decoder, then frozen; weights discarded)": {
+   "class": "SparseFusedGCN",
+   "layers": 2,
+   "in": 1433,
+   "out": 64,
+   "hidden": 64,
+   "act": "ReLU",
+   "dropout": 0.0,
+   "norm": [
+    "Identity",
+    "Identity"
+   ]
+  },
+  "level1_decoder": {
+   "class": "Linear",
+   "in": 64,
+   "out": 1433
+  },
+  "encoder (input [x | level1 embedding])": {
+   "class": "SparseFusedGCN",
+   "layers": 2,
+   "in": 1497,
+   "out": 64,
+   "hidden": 64,
+   "act": "function",
+   "dropout": 0.0,
+   "norm": [
+    "Identity",
+    "Identity"
+   ]
+  },
+  "attr_decoder (target: original x)": {
+   "class": "SparseFusedGCN",
+   "layers": 2,
+   "in": 64,
+   "out": 1433,
+   "hidden": 64,
+   "act": "function",
+   "dropout": 0.0,
+   "norm": [
+    "Identity",
+    "Identity"
+   ]
+  },
+  "struct_decoder": "no GNN layer: inner product of z",
+  "params_main_at_reference_F": 197337,
+  "params_level1_pretraining_at_reference_F": 189081
+ },
+ "shared": {
+  "loss_and_score": "per node: 0.5*||x_i - x_hat_i||_2 + 0.5*||A_i - (z_s z_s^T)_i||_2 (Euclidean norms, not squared); exact Gram evaluation without the N x N matrix (exact_sparse)",
+  "hid_dim": 64,
+  "num_layers": 4,
+  "dropout": 0.0,
+  "act": "relu",
+  "lr_default": 0.004,
+  "epochs_used": 50,
+  "weight": 0.5,
+  "sigmoid_s": false
+ },
+ "receptive_field_hops": {
+  "DOMINANT": {
+   "embedding_z": 2,
+   "structure_latent (inner-product input)": 3,
+   "attribute_reconstruction": 4
+  },
+  "DLG-Base": {
+   "z_local": 2,
+   "z_global": 4,
+   "fused z = s*z_local+(1-s)*z_global": "mix of 2 and 4",
+   "structure_latent (inner-product input)": "mix of 2 and 4",
+   "attribute_reconstruction": "mix of 4 and 6"
+  },
+  "DLG-Aug": {
+   "level1_embedding (frozen input)": 2,
+   "embedding_z": "2 on [x | level1] = up to 4",
+   "structure_latent (inner-product input)": "up to 4",
+   "attribute_reconstruction": "up to 6"
+  }
+ },
+ "docstring_vs_code": {
+  "dlg_base.py module docstring": "says \"GCN over k-hop ego-net subgraphs\" for the local encoder; the code runs both encoders on the same full-graph edge_index",
+  "dlg.py class docstring": "says the local encoder works \"within k-hop ego-nets\"; same mismatch",
+  "dlg_base.py / dlg_full_base.py score formula": "docstrings write squared norms; loss_func uses torch.linalg.vector_norm(ord=2) (not squared)",
+  "dlg_full_base.py comment": "states \"DLGBase runs local_encoder + global_encoder on the SAME graph -> essentially a deeper GCN\" (consistent with code)",
+  "status": "docstrings corrected in A31-D4 (behaviour identical: results/a31/architecture/d4_docstring_only_check.json)"
+ },
+ "source_sha256": {
+  "src/gog_fraud/models/pygod/dlg.py": "c3dd9eac3c3f74dfc7bf4f0861f01a0c9f0412e4efcf36244e7b1a55cbfd7234",
+  "src/gog_fraud/models/pygod/dlg_base.py": "7f91a2acc94095029a1b92ecb20c7c542158613c3fa687fc235005eb2db51306",
+  "src/gog_fraud/models/pygod/dlg_full.py": "1d862bf780ab83ba4eb008eecd94cca23258c71d4b87289c268d8beb5482f37b",
+  "src/gog_fraud/models/pygod/dlg_full_base.py": "fd81af896a986bc81ceacaaa42e1f444efa799ad99042c79c906bf24a01d7ebb",
+  "src/gog_fraud/models/pygod/exact_reconstruction.py": "c490d2b1fb43d2ec8247cc0ecbb0d92bbc7b3a831de00ed46733ee21a9bc1037",
+  "src/gog_fraud/models/pygod/shared_reconstruction.py": "1919079c4e806a79ae817eb170afc3472fc7f0ca0960dbeb12a0383fdbbace8f",
+  "src/gog_fraud/models/pygod/sparse_message.py": "5d4b00cbcc56ece5057b432a2a7ce64bcac5accde45620a260465a9113b9c012",
+  "src/gog_fraud/models/pygod/stable_reconstruction.py": "713be1fdad8ad77cb30ab2c6ea845ade88bcd9a1d2cea12a7abb792411e9861a"
+ },
+ "pygod_dominant_source_sha256": "af3f2725243fec409fb2185b004c0387a9d6c06e794f66cd5260a166addd62a8",
+ "detector_defaults": {
+  "DLG": {
+   "hid_dim": 64,
+   "num_layers": 4,
+   "dropout": 0.0,
+   "alpha": 0.5,
+   "lr": 0.004,
+   "epoch": 100,
+   "weight": 0.5
+  },
+  "DLGFull": {
+   "hid_dim": 64,
+   "num_layers": 4,
+   "l1_hops": 2,
+   "l1_epochs": 20,
+   "l1_hid_dim": 64,
+   "lr": 0.004,
+   "epoch": 100,
+   "weight": 0.5
+  }
+ }
+}

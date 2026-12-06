@@ -1,0 +1,21 @@
+{
+ "check": "A31-D4: docstrings only; AST without docstrings identical to HEAD",
+ "files": {
+  "src/gog_fraud/models/pygod/dlg.py": {
+   "sha256_head": "a869ade9da1e8d52bbb2ffaee37bcf847542915b87f8748adc4450f3389b3a78",
+   "sha256_now": "c3dd9eac3c3f74dfc7bf4f0861f01a0c9f0412e4efcf36244e7b1a55cbfd7234",
+   "behaviour_identical_ast": true
+  },
+  "src/gog_fraud/models/pygod/dlg_base.py": {
+   "sha256_head": "fdd964011b67cd1f9180f7e2374417e66da82c13c305acb0644eaac4bca9c888",
+   "sha256_now": "7f91a2acc94095029a1b92ecb20c7c542158613c3fa687fc235005eb2db51306",
+   "behaviour_identical_ast": true
+  },
+  "src/gog_fraud/models/pygod/dlg_full_base.py": {
+   "sha256_head": "82c357d49ecff6ea572129957687a969df3f26cb248895164a2d8f59d3698aaf",
+   "sha256_now": "fd81af896a986bc81ceacaaa42e1f444efa799ad99042c79c906bf24a01d7ebb",
+   "behaviour_identical_ast": true
+  }
+ },
+ "all_identical": true
+}

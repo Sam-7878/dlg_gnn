@@ -14,7 +14,7 @@ Key Difference from DLGBase:
     This module only handles L2 global encoding on augmented features.
   - Reconstruction target is original features, not augmented ones.
 
-Anomaly Score = α * ‖x_orig - x̂‖² + (1-α) * ‖s - ŝ‖²
+Anomaly Score = weight * ||x_orig - x_hat||_2 + (1-weight) * ||s - s_hat||_2  (Euclidean norms, not squared; A31-D4)
 """
 
 import torch
@@ -136,7 +136,7 @@ class DLGFullBase(nn.Module):
         how well the model can reconstruct the true node attributes
         using both local (L1) and global (L2) context.
         
-        Score = weight * ‖x_orig - x̂‖² + (1-weight) * ‖s - ŝ‖²
+        Score = weight * ||x_orig - x_hat||_2 + (1-weight) * ||s - s_hat||_2  (Euclidean norms, not squared)
         """
         attr_error = torch.linalg.vector_norm(x_orig - x_, ord=2, dim=1)
         

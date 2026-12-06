@@ -19,10 +19,10 @@ class DLG(DeepDetector):
     DLG is an anomaly detector that decouples graph anomaly detection into
     two levels:
     
-    - **Level 1 (Local)**: A GCN encoder captures neighborhood-level
-      anomalous patterns within k-hop ego-nets.
-    - **Level 2 (Global)**: A GCN encoder captures graph-wide relational
-      anomaly patterns using the local embeddings.
+    - **Level 1 (Local)**: a shallow GCN encoder (num_layers // 2 layers) on the
+      full graph; it does not extract k-hop ego-net subgraphs (A31-D4 correction).
+    - **Level 2 (Global)**: a further GCN encoder on the SAME graph, applied to the
+      local embeddings, i.e. a deeper representation.
     
     The two levels are fused via a learnable gating mechanism, and anomaly
     scores are computed as weighted reconstruction errors for both node
