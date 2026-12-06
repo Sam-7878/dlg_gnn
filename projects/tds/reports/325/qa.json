@@ -1,0 +1,198 @@
+{
+  "failed": [],
+  "checks": {
+    "P0-1 title identical in 5 places": {
+      "pass": true,
+      "detail": {
+        "preprint \\title": true,
+        "applsci \\Title": true,
+        "supplement": true,
+        "cover letter": true,
+        "Korean edition": true
+      }
+    },
+    "P0-1 title names anomaly detection (option A confirmed by the authors 2026-12-06)": {
+      "pass": true,
+      "detail": ""
+    },
+    "P0-1 old title removed": {
+      "pass": true,
+      "detail": ""
+    },
+    "P0-2 abstract <= 220 words": {
+      "pass": true,
+      "detail": 201
+    },
+    "P0-2 abstract <= 7 numbers": {
+      "pass": true,
+      "detail": [
+        "24,316",
+        "2.93",
+        "56.99",
+        "0.6418",
+        "0.9445",
+        "0.4438",
+        "0.4524"
+      ]
+    },
+    "P0-2 abstract states both conditions": {
+      "pass": true,
+      "detail": ""
+    },
+    "P0-2 abstract identical in venues": {
+      "pass": true,
+      "detail": ""
+    },
+    "P0-2 \"audit\" not in abstract body": {
+      "pass": true,
+      "detail": ""
+    },
+    "P0-3 first paragraph states both findings": {
+      "pass": true,
+      "detail": ""
+    },
+    "P0-3 RQs and contributions 1:1": {
+      "pass": true,
+      "detail": ""
+    },
+    "P0-4 Design 1 ends with prediction -> Section 4.1": {
+      "pass": true,
+      "detail": ""
+    },
+    "P0-4 Design 2 rationale has literature, data, structure": {
+      "pass": true,
+      "detail": ""
+    },
+    "P0-4 Design 2 ends with predictions 2a-2c -> Sections 4.2-4.4": {
+      "pass": true,
+      "detail": ""
+    },
+    "P0-4 size paragraphs removed from diagnostics": {
+      "pass": true,
+      "detail": ""
+    },
+    "P0-6 Results sections open with the prediction they test": {
+      "pass": true,
+      "detail": {
+        "sec:res-time": true,
+        "sec:res-size7": true,
+        "sec:res-size-arch": true,
+        "sec:res-lifetime": true
+      }
+    },
+    "P0-6 Results order H1 -> H2 (7-day, archived, lifetime) -> robustness": {
+      "pass": true,
+      "detail": ""
+    },
+    "P0-6 small archived gain stated as post hoc": {
+      "pass": true,
+      "detail": ""
+    },
+    "P0-5 Figure 2 and paired results figure": {
+      "pass": true,
+      "detail": ""
+    },
+    "P0-7 time ablation equation only in Supplement": {
+      "pass": true,
+      "detail": ""
+    },
+    "P0-7 recurrent comparator details only in Supplement": {
+      "pass": true,
+      "detail": ""
+    },
+    "P0-7 MC-dropout family not in body": {
+      "pass": true,
+      "detail": ""
+    },
+    "Size share of the two designs and their results 30-60%": {
+      "pass": true,
+      "detail": 0.499
+    },
+    "P0-8 Discussion has the window-size interaction paragraph": {
+      "pass": true,
+      "detail": ""
+    },
+    "P0-8 Conclusions open with the two conditions": {
+      "pass": true,
+      "detail": ""
+    },
+    "R324 no \"pending\"": {
+      "pass": true,
+      "detail": []
+    },
+    "R324 no \"approval\"": {
+      "pass": true,
+      "detail": []
+    },
+    "R324 no \"subject to review\"": {
+      "pass": true,
+      "detail": []
+    },
+    "R324 cohort names": {
+      "pass": true,
+      "detail": []
+    },
+    "R324 no zero SD": {
+      "pass": true,
+      "detail": ""
+    },
+    "R324 DOI and licences via macros": {
+      "pass": true,
+      "detail": ""
+    },
+    "Numbers: body introduces no number outside R324 + diagnostics": {
+      "pass": true,
+      "detail": []
+    },
+    "P1-1 diagnostic numbers match results/325": {
+      "pass": true,
+      "detail": "8 values"
+    },
+    "P1-1 direction sentence allowed by frozen rule": {
+      "pass": true,
+      "detail": ""
+    },
+    "P1-1 protocol frozen before outputs": {
+      "pass": true,
+      "detail": ""
+    },
+    "Supplement contents numbering": {
+      "pass": true,
+      "detail": {
+        "tab:fullmetrics": "S1",
+        "tab:horizon": "S2",
+        "tab:archival": "S3",
+        "tab:statistics": "S4",
+        "tab:chain": "S5",
+        "tab:operating": "S6",
+        "tab:matched-prevalence": "S7",
+        "tab:tree-grid": "S8",
+        "tab:checklist": "S9",
+        "tab:counterparty": "S10",
+        "tab:neural-grid": "S11",
+        "tab:windows": "S12",
+        "tab:long-refits": "S13",
+        "tab:direction": "S14",
+        "tab:size-split": "S15",
+        "tab:size-probe": "S16",
+        "tab:seeds": "S17",
+        "tab:environment": "S18"
+      }
+    },
+    "All \\STab labels defined": {
+      "pass": true,
+      "detail": ""
+    },
+    "Pages: applsci article <= 30 (author decision 2026-12-06)": {
+      "pass": true,
+      "detail": {
+        "applsci": 23,
+        "preprints": 24
+      }
+    },
+    "Korean edition built": {
+      "pass": true,
+      "detail": ""
+    }
+  }
+}

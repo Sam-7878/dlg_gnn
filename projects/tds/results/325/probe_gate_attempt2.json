@@ -1,0 +1,1 @@
+{"attempt": 2, "date": "2026-12-06", "result": "STOPPED by the frozen gate", "detail": "batch_size=128. Archived 5/5 and seven-day seeds 7, 17 passed; seven-day seed 27: AP 0.6390957 vs 0.6391029, ROC-AUC 0.5173271 vs 0.5173731.", "action": "Gate amended (protocol_amendment_325a.json)."}

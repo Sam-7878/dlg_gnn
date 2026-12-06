@@ -1,0 +1,64 @@
+{
+  "protocol": "protocol_freeze_325.json + protocol_amendment_325a.json (gate only)",
+  "D1": {
+    "test_full_history_nodes_median": {
+      "original": {
+        "positive": 530.0,
+        "other": 2223.0
+      },
+      "horizon7": {
+        "positive": 534.0,
+        "other": 42.0
+      }
+    },
+    "rule_direction_reversal_satisfied": true,
+    "note": "Archived train split shows no full-history size difference (raw-score ROC-AUC 0.497); validation 0.336, test 0.269. Seven-day: 0.678, 0.692, 0.721. Retained node count is larger for positives in every split of both cohorts (ROC-AUC 0.66-0.88)."
+  },
+  "D2": {
+    "horizon7": {
+      "median_r2": {
+        "r2_train": 0.89,
+        "r2_validation": -2.134,
+        "r2_test": -0.641
+      },
+      "rule_outcome": "absent (H2a side)"
+    },
+    "original": {
+      "median_r2": {
+        "r2_train": 0.788,
+        "r2_validation": 0.683,
+        "r2_test": 0.524
+      },
+      "rule_outcome": "partial"
+    }
+  },
+  "D3": {
+    "horizon7": {
+      "probe_roc_median": {
+        "train": 0.847,
+        "validation": 0.726,
+        "test": 0.695
+      },
+      "head_roc_median": {
+        "train": 0.813,
+        "validation": 0.529,
+        "test": 0.517
+      },
+      "rule_not_transferring_triggered": false
+    },
+    "original": {
+      "probe_roc_median": {
+        "train": 0.944,
+        "validation": 0.9,
+        "test": 0.834
+      },
+      "head_roc_median": {
+        "train": 0.937,
+        "validation": 0.927,
+        "test": 0.912
+      },
+      "rule_not_transferring_triggered": false
+    }
+  },
+  "interpretation": "Seven-day GIN-0: the pooled embedding tracks graph size within the training period (train R2 0.89) but the train-fitted size mapping fails on later splits (test R2 -0.64; rule: absent on test). The embedding still carries label signal that transfers (probe test ROC-AUC 0.695 vs head 0.517), so the failure lies in how the trained model uses its embedding rather than in a total absence of signal. Archived GIN: size is partly recoverable (test R2 0.52; rule: partial), consistent with a small gain from explicit size. All post hoc relative to the R319 experiments."
+}

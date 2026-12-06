@@ -79,3 +79,11 @@
 /submission/preprints/324/*
 !/submission/preprints/324/README.md
 /reports/324/*_build.log
+
+# R325 private manuscript candidates (review build; DOI placeholder).
+/submission/applsci/325/*
+!/submission/applsci/325/README.md
+!/submission/applsci/325/cover_letter.md
+/submission/preprints/325/*
+!/submission/preprints/325/README.md
+/reports/325/*_build.log

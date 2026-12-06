@@ -1,0 +1,64 @@
+{
+  "D1": {
+    "by": "cohort x split x class",
+    "input": "cutoff_admissible_counts.csv joined to results/317 populations on sample_id",
+    "rule": "Write the sentence that the size direction reverses between cohorts only if, in the test split, the median full_history_nodes of positives is above that of other contracts in one cohort and below it in the other.",
+    "statistics": [
+      "n",
+      "median and IQR of retained_nodes, retained_edges, full_history_nodes, full_history_edges",
+      "share with retained_edges >= 128 (cap reached)",
+      "ROC-AUC of log1p(count) used directly as a score for the positive class (no fitting); > 0.5 means positives are larger"
+    ]
+  },
+  "D2": {
+    "method": "StandardScaler on train embeddings; Ridge(alpha=1.0) fitted on train; R2 reported on train, validation and test",
+    "rule": "Classify by the median test R2 over the five seeds: >= 0.8 size information present (H2b side); < 0.5 absent (H2a side); otherwise partial. Report every seed.",
+    "target_primary": "log1p(number of nodes of the retained graph) = log1p(retained_nodes)",
+    "target_secondary": "log1p(full_history_nodes), descriptive only"
+  },
+  "D3": {
+    "method": "StandardScaler on train embeddings; LogisticRegression(C=1, class_weight=balanced, max_iter=2000) fitted on train labels; ROC-AUC and AP on train, validation and test; the GIN head scores are reported alongside",
+    "rule": "If the median validation ROC-AUC of the embedding probe lies in [0.40, 0.60] while its train ROC-AUC is >= 0.70, describe the embedding itself as not transferring across time."
+  },
+  "embedding": "eval-mode pooled vector [global_mean_pool(h) || global_max_pool(h)] after conv2 (96 dimensions); chain one-hot excluded",
+  "freeze_sha256": "03ec00982332d68f7ddaf0bc83453d855a87b316ea8fdfcd76867efe12b13715",
+  "frozen_at_utc": "2026-12-06T00:15:50+00:00",
+  "gate": "Before any probe, re-score the test split with each loaded checkpoint (eval mode). Archived: AP and ROC-AUC must equal results/314_applsci/runs/gin_bce/seed*/metrics.json within 1e-5. Seven-day: AP and ROC-AUC must equal results/319/runs/horizon7/gin0/seed*/metrics.json test values within 1e-5. Any failure stops the diagnostic.",
+  "id": "TDS325-P1-1",
+  "inputs_sha256": {
+    "../../archive/tds/data/gog_scimain_v1/graph.pt": "067cbdd7d7c055da91dbed9c492ad5a099c35e178f718e53f9dfdabab908b1cd",
+    "private/317/horizon7_graphs.pt": "64d930965fd880d57bd2388dffcea6f6ed5029620e12aa9f97c9c4dee7e3b2f5",
+    "private/319/checkpoints/gin0/seed17.pt": "35855e8dc184f0f22e9823d2aca1ad3dd1691c957ef9a92228363d82365ccefc",
+    "private/319/checkpoints/gin0/seed27.pt": "3981a0b6e37c7f39b2bd737d055643fee416f07e196fdd4a5cc94b80d9530f9f",
+    "private/319/checkpoints/gin0/seed37.pt": "6867d61a6536cb27c6c184274554e096cb4cdd128c1d60b799a95adb04aad02d",
+    "private/319/checkpoints/gin0/seed47.pt": "7645fe50f96856b8de62bd3f94c87dce0b30651ac2a7cf9193dda3f19bf8c004",
+    "private/319/checkpoints/gin0/seed7.pt": "d234d7d96c8944181f74bc2c27ee078b4e13154ed35cb0de21d3d9831fe4d040",
+    "results/314_applsci/runs/gin_bce/seed17/checkpoint.pt": "7d799ee97e5cc80f0099a34ba8893cb61e0a1042cf8483fb8c3916fd8f02f7ba",
+    "results/314_applsci/runs/gin_bce/seed27/checkpoint.pt": "8eabba20119a31e012587702ed1ba5b449fec6f7c8589a988e74ff5c2a9ae7e5",
+    "results/314_applsci/runs/gin_bce/seed37/checkpoint.pt": "104895289a44b9949c7af15758d00ea608a0c3d947c429399eab92e167589d5e",
+    "results/314_applsci/runs/gin_bce/seed47/checkpoint.pt": "8fd13f928a9f9371eb7f9cb23fc5073814dc074c8c5ea6a109b257be12da8369",
+    "results/314_applsci/runs/gin_bce/seed7/checkpoint.pt": "293e12083d6ce4277f3772742a919ce0070c317674f66defc2f3d5b813be7036",
+    "results/317/horizon7_population.csv": "f8627384d158d58161f765f91b994a7dc5dd7dfcaa7fb67022f8ff3ac2832733",
+    "results/317/original_population.csv": "4530de7264b08fe64b71aede17f48791cc31433eed4b631d4365552471b19ec5",
+    "results/319/cutoff_admissible_counts.csv": "e741c5a5535bd7486e2e1b92260d3560026ba49497414aacde5c0eb32f198522"
+  },
+  "models": {
+    "archived": "GIN + weighted BCE, controlled reference panel (results/314_applsci/runs/gin_bce), CausalLocalGIN mean-max readout",
+    "seven_day": "GIN-0 (private/319/checkpoints/gin0), same architecture"
+  },
+  "outputs": [
+    "results/325/probe_gate.json",
+    "results/325/size_by_class_split.csv",
+    "results/325/probe_size.csv",
+    "results/325/probe_label.csv"
+  ],
+  "purpose": "Distinguish H2a (size information absent from the mean-max GIN embedding) from H2b (size information present but used in a way that does not transfer across time); describe class-wise graph size by split. No training, no new model arm, no change to any reported score.",
+  "reporting": "Results are reported as found, including results that contradict the expectation. Diagnostics are post hoc relative to the R319 experiments and are labelled as such in the manuscript.",
+  "seeds": [
+    7,
+    17,
+    27,
+    37,
+    47
+  ]
+}

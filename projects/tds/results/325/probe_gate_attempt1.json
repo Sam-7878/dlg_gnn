@@ -1,0 +1,3 @@
+{"attempt": 1, "date": "2026-12-06", "result": "STOPPED by the frozen gate",
+ "detail": "Embedding pass used DataLoader batch_size=256. Archived seeds 7-47 reproduced stored AP/ROC-AUC within 1e-5. Seven-day seed 7: AP 0.6107928 vs stored 0.6108296 (diff 3.7e-5), ROC-AUC 0.4916606 vs 0.4917408.",
+ "action": "Attempt 2 uses batch_size=128, the value used by scripts/revision319/neural.py predict(); tolerance unchanged (1e-5)."}

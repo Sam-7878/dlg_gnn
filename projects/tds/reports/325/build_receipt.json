@@ -1,0 +1,42 @@
+{
+  "final": false,
+  "supplement_labels": {
+    "tab:fullmetrics": "S1",
+    "tab:horizon": "S2",
+    "tab:archival": "S3",
+    "tab:statistics": "S4",
+    "tab:chain": "S5",
+    "tab:operating": "S6",
+    "tab:matched-prevalence": "S7",
+    "tab:tree-grid": "S8",
+    "tab:checklist": "S9",
+    "tab:counterparty": "S10",
+    "tab:neural-grid": "S11",
+    "tab:windows": "S12",
+    "tab:long-refits": "S13",
+    "tab:direction": "S14",
+    "tab:size-split": "S15",
+    "tab:size-probe": "S16",
+    "tab:seeds": "S17",
+    "tab:environment": "S18"
+  },
+  "venues": {
+    "preprints": {
+      "notices": [],
+      "files": {
+        "tds_325_preprints.pdf": "789106c8702f4551b48addd668c4763a0ba0e12f0e72f0e7d5fcffc224c73de5",
+        "tds_325_preprints_source.zip": "78a75983583a88ad29a41ec9ab6658ae7111987dbc4453c37b77489b15f70e75",
+        "tds_325_supplement.pdf": "d94cf24c3f83737d6d6d503e51dec69cddb64de152475693041d12dd099d4f2d"
+      }
+    },
+    "applsci": {
+      "notices": [],
+      "files": {
+        "tds_325_applsci.pdf": "f4c7926c7b72ac61f1ff6c16e9a25e23c5901fa84d642760ca9899ffbf2baa25",
+        "tds_325_applsci_source.zip": "8ec5e2214f6c11d241d71e94b94411e611390f631887c22b3926de8f4c03f7d5",
+        "tds_325_supplement.pdf": "d94cf24c3f83737d6d6d503e51dec69cddb64de152475693041d12dd099d4f2d"
+      }
+    }
+  },
+  "shared_files_identical": 46
+}
