@@ -1,0 +1,32 @@
+{
+  "status": "FROZEN_BEFORE_D3_BENCHMARK_METRICS",
+  "frozen_utc": "2026-12-07T01:42:14Z",
+  "git_head": "fd41224880cebe0b0a4f0611d24b16f2d929064f",
+  "working_tree_changes": [
+    "M projects/benchmark/publication/a31/A31_SUBMISSION_RECEIPTS.md",
+    "?? projects/benchmark/results/a31/ablation/",
+    "?? projects/benchmark/scripts/a31_ladder_ablation.py",
+    "?? projects/benchmark/scripts/a31_preregister.py",
+    "?? src/gog_fraud/models/pygod/ladder_variants.py",
+    "?? tests/benchmark/a31/test_ladder_variants.py"
+  ],
+  "protocol_sha256": "9b8a5ec4696dda19a6d2ed73b7aa73d66bc02749331d5384b2856b37285d87f8",
+  "bound_file_sha256": {
+    "projects/benchmark/scripts/a31_ladder_ablation.py": "326ba7e97f762533a99f98f7e69cf9e648b5ba9ee0d63561b63967a7ab890c93",
+    "projects/benchmark/scripts/a29_models.py": "10f6d5b878ca41a47ba61eafff8387c13e85b8e5e0b16e0b0324fa5d22f1baeb",
+    "projects/benchmark/scripts/a24_inputs.py": "9cc433ee97303a0aadc6b7d3aa5226a0cf610e27698e029f5d19d8ecc4520bc1",
+    "src/gog_fraud/models/pygod/ladder_variants.py": "968ed32cd5fb2c84509dc1a47cb3c9c20c7c08b28d90281380634ead94a24047",
+    "src/gog_fraud/models/pygod/shared_reconstruction.py": "1919079c4e806a79ae817eb170afc3472fc7f0ca0960dbeb12a0383fdbbace8f",
+    "src/gog_fraud/models/pygod/dlg_base.py": "7f91a2acc94095029a1b92ecb20c7c542158613c3fa687fc235005eb2db51306",
+    "src/gog_fraud/models/pygod/dlg_full_base.py": "fd81af896a986bc81ceacaaa42e1f444efa799ad99042c79c906bf24a01d7ebb",
+    "src/gog_fraud/models/pygod/exact_reconstruction.py": "c490d2b1fb43d2ec8247cc0ecbb0d92bbc7b3a831de00ed46733ee21a9bc1037",
+    "src/gog_fraud/models/pygod/sparse_message.py": "5d4b00cbcc56ece5057b432a2a7ce64bcac5accde45620a260465a9113b9c012",
+    "tests/benchmark/a31/test_ladder_variants.py": "21a0cebfd969c6a517718add13e2161711990006108e0c1fdd2fa0f4a430a641"
+  },
+  "primary_registry_sha256": "45d4ca7b4a9b010aa779e7cb60a1816e0f1c08e98039a119d008a1d1cd5db907",
+  "a29_real_label_runs_sha256": "850dc3839cb1c79e3c8fc368082b7eadab5f3aa014fc9eaef2bd8a7c358cbfeb",
+  "pre_freeze_evidence": [
+    "tests/benchmark/a31 (equivalence + ladder tests) passed",
+    "results/a31/ablation/smoke_synthetic.json (label-free)"
+  ]
+}

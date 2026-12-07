@@ -1,0 +1,98 @@
+{
+  "graph": "synthetic random, N=5000, 64 N(0,1) features, generator seed 0",
+  "epochs": 2,
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "rows": [
+    {
+      "variant": "V0",
+      "finite": true,
+      "n_params": 20800,
+      "fusion_weight_local": null,
+      "loss": [
+        35.390045166015625,
+        12.224944114685059
+      ],
+      "peak_allocated_bytes": 91249152,
+      "class": "SharedDOMINANT",
+      "model_class": "ExactDOMINANTBase"
+    },
+    {
+      "variant": "V1",
+      "finite": true,
+      "n_params": 29120,
+      "fusion_weight_local": 0.0,
+      "loss": [
+        15.220392227172852,
+        9.306655883789062
+      ],
+      "peak_allocated_bytes": 94483456,
+      "class": "SharedLadderDLG",
+      "model_class": "LadderDLGBase"
+    },
+    {
+      "variant": "V2",
+      "finite": true,
+      "n_params": 24960,
+      "fusion_weight_local": 0.0,
+      "loss": [
+        18.48933219909668,
+        5.998661518096924
+      ],
+      "peak_allocated_bytes": 93112320,
+      "class": "SharedLadderDLG",
+      "model_class": "LadderDLGBase"
+    },
+    {
+      "variant": "V4",
+      "finite": true,
+      "n_params": 24960,
+      "fusion_weight_local": 0.5,
+      "loss": [
+        18.20882797241211,
+        8.818072319030762
+      ],
+      "peak_allocated_bytes": 93112832,
+      "class": "SharedLadderDLG",
+      "model_class": "LadderDLGBase"
+    },
+    {
+      "variant": "V5",
+      "finite": true,
+      "n_params": 24961,
+      "fusion_weight_local": 0.6205913424491882,
+      "loss": [
+        21.065322875976562,
+        11.060067176818848
+      ],
+      "peak_allocated_bytes": 94394368,
+      "class": "SharedDLGBase",
+      "model_class": "ExactDLGBase"
+    },
+    {
+      "variant": "V6",
+      "finite": true,
+      "n_params": 20736,
+      "fusion_weight_local": null,
+      "loss": [
+        60.17378616333008,
+        27.539222717285156
+      ],
+      "peak_allocated_bytes": 91207168,
+      "class": "SharedDLGFull",
+      "model_class": "ExactDLGFullBase"
+    },
+    {
+      "variant": "V1p",
+      "finite": true,
+      "n_params": 29120,
+      "fusion_weight_local": 0.0,
+      "loss": [
+        12.98581600189209,
+        6.012368202209473
+      ],
+      "peak_allocated_bytes": 94483456,
+      "class": "SharedLadderDLG",
+      "model_class": "LadderDLGBase"
+    }
+  ]
+}

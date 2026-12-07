@@ -1,0 +1,172 @@
+title: A31-D3 preregistered ladder ablation between DOMINANT and DLG-Base / DLG-Aug
+approved: '2026-12-07, author decisions after A31_STORYLINE.md: variants V0, V1, V2, V4, V5, V6; V3 replaced by the equivalence test; V7 dropped;
+  V1p optional; graphs = default 18. Recorded in publication/a31/A31_SUBMISSION_RECEIPTS.md'
+frozen_rules: The 455 primary runs, the 91-pair matrix, primary means and ranks, and every A29 extension value are not changed. D3 results are
+  a separate extension table/figure for RQ3. Variants or graphs are not added or removed after results are seen; any change needs a written amendment
+  before further runs.
+labels: Labels never enter fit(). Test labels are read once after scores are fixed. No sign flips.
+device: RTX 3090 pinned by UUID GPU-ab53069a-3217-ee09-80f8-748b5fdbd156; one job at a time on the GPU; nvidia-smi -L checked before the drive.
+common_config:
+  training: 'SharedFullGraphMixin.fit: Adam, lr 0.004, weight_decay 0, full graph, 50 epochs, exact_sparse Gram loss (0.5 * ||x - x_hat||_2 +
+    0.5 * ||A - Z Z^T||_2 per node, mean over nodes), sparse_fused messages, hid_dim 64, num_layers 4, dropout 0, ReLU, score_chunk_size 8192,
+    no gradient checkpointing'
+  scores: decision_function after training (same as primary)
+  seeds:
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  data: 'primary graphs: a24_inputs.load_input (frozen tensors, hash-checked, primary seed splits); real-label graphs: a29_models.load_real (A29-08
+    frozen npz, 50/50 stratified val/test per seed)'
+variants:
+  V0: 'DOMINANT: SharedDOMINANT (benchmark class unchanged): 2-layer GCN encoder, 2-layer GCN attribute decoder, 1 GCN layer before the inner
+    product'
+  V1: 'SharedLadderDLG(mix=0, struct_gcn=True): DLG-Base encoder (2-layer GCN block -> 2-layer GCN block on the same graph, no activation at the
+    junction), z = z_global, 2-layer GCN attribute decoder, DOMINANT structure GCN (1 layer) before the inner product. Isolates encoder depth
+    vs V0'
+  V2: 'SharedLadderDLG(mix=0, struct_gcn=False): V1 without the structure GCN (inner product on z_global). Identical to DLG-Base with sigmoid(alpha)
+    = 0 (the dropped V3; proven by tests/benchmark/a31)'
+  V4: 'SharedLadderDLG(mix=0.5): DLG-Base with the fusion weight fixed at 0.5 (no trainable alpha)'
+  V5: 'DLG-Base: SharedDLGBase (benchmark class unchanged), learned fusion sigmoid(alpha), initial alpha 0.5 (sigmoid 0.6225); the final sigmoid(alpha)
+    is recorded per graph and seed'
+  V6: 'DLG-Aug: SharedDLGFull (benchmark class unchanged), level-1 GCN autoencoder pretrained 20 epochs, frozen embedding concatenated to x, 2-layer
+    encoder, 2-layer attribute decoder, inner product'
+  V1p: 'SECONDARY (the optional V1-prime, included): V1 with a ReLU at the junction, i.e. the encoder is a plain 4-layer GCN. Answers whether
+    the missing junction activation matters. Not part of the ladder family'
+  execution_order:
+  - V0
+  - V1
+  - V2
+  - V4
+  - V5
+  - V6
+  - V1p
+  not_run:
+    V3: replaced by the exact equivalence test (V3 == V2)
+    V7: 'capacity difference negligible: DLG-Base has +4,161 parameters vs DOMINANT on every graph (results/a31/architecture)'
+graphs:
+  main_18:
+  - Cora-Syn
+  - CiteSeer-Syn
+  - PubMed-Syn
+  - Amazon-Syn
+  - BitcoinOTC
+  - Ethereum
+  - BSC
+  - Polygon
+  - Elliptic
+  - Flickr-Syn
+  - Yelp-Syn
+  - DGraphFin
+  - Reddit-Syn
+  - Weibo
+  - Reddit-Real
+  - Tolokers
+  - Amazon-Fraud
+  - YelpChi
+  primary_13:
+  - Cora-Syn
+  - CiteSeer-Syn
+  - PubMed-Syn
+  - Amazon-Syn
+  - BitcoinOTC
+  - Ethereum
+  - BSC
+  - Polygon
+  - Elliptic
+  - Flickr-Syn
+  - Yelp-Syn
+  - DGraphFin
+  - Reddit-Syn
+  real_5:
+  - Weibo
+  - Reddit-Real
+  - Tolokers
+  - Amazon-Fraud
+  - YelpChi
+  not_included: LANL-RedTeam (not part of the approved 18-graph set)
+  minimum_11_fallback:
+  - Cora-Syn
+  - CiteSeer-Syn
+  - PubMed-Syn
+  - Amazon-Syn
+  - Elliptic
+  - Ethereum
+  - BSC
+  - Polygon
+  - Weibo
+  - Tolokers
+  - Amazon-Fraud
+  fallback_rule: 'Only if the total D3 budget (below) is exhausted before all 18 graphs finish: the analysis is run on the graphs completed, and
+    the main view becomes the minimum 11 if all 11 are complete. The decision and its date are recorded; graphs are never dropped because of their
+    results.'
+metrics:
+  primary: test AP (average precision; A24 evaluate_scores)
+  secondary:
+  - ROC-AUC
+  - P@1%
+  - lift@1%
+  - P@5%
+  - lift@5%
+  recorded:
+  - val AP
+  - fit seconds
+  - peak CUDA allocated/reserved
+  - parameter count
+  - fusion weight on z_local (V4 fixed, V5 learned)
+  - score SD
+  - raw score SHA-256 (scores kept internal)
+analysis:
+  unit: graph; per graph and variant the mean test AP over successful seeds
+  ladder_family:
+  - id: P1_depth
+    contrast: V1 - V0
+  - id: P2_structure_gcn
+    contrast: V2 - V1
+  - id: P3_fixed_fusion
+    contrast: V4 - V2
+  - id: P4_learned_alpha
+    contrast: V5 - V4
+  - id: P5_dlg_aug_design
+    contrast: V6 - V5
+  ladder_note: P5 (V6 - V5) compares two designs that differ in several components (pretrained level-1 embedding, 2-layer encoder without fusion);
+    it is reported as a design comparison, not a single-factor effect
+  reference_contrasts:
+  - id: R1_dlg_base_vs_dominant
+    contrast: V5 - V0
+  - id: R2_dlg_aug_vs_dominant
+    contrast: V6 - V0
+  secondary_contrasts:
+  - id: S1_junction_relu
+    contrast: V1p - V1
+  tests: two-sided Wilcoxon signed-rank across graphs (scipy, zero_method wilcox; p = 1 if all differences are 0), Holm correction within the
+    5 ladder contrasts per view; reference and secondary contrasts uncorrected and labelled as such. Bayesian signed-rank (Benavoli et al. 2017;
+    same code as A29-07) with ROPE 0.01 AP, 50,000 Dirichlet draws, seed 20261123
+  views:
+    main_18: decision view
+    primary_13: sensitivity
+    real_5: 'descriptive only (n = 5): no verdict'
+  per_graph: seed-paired AP differences per graph and contrast (mean, SD over 5 seeds), descriptive
+  figure: 'ladder figure: per-graph AP - AP(V0) along V0, V1, V2, V4, V5, V6 (real-label graphs dashed), median over graphs, ROPE band'
+  reproducibility_check: V0, V5, V6 re-runs compared with the frozen primary registry and A29 real-label runs (max |delta AP|, identical count).
+    Descriptive; frozen values stay the reported values
+decision_rules:
+  practically_equivalent: Bayesian P(within ROPE) >= 0.95
+  effect: otherwise, Holm-adjusted Wilcoxon p < 0.05 AND Bayesian P(the better side) >= 0.95, where the better side is the sign of the mean difference
+  undetermined: all other cases
+  attribution: The step(s) that account for the DLG-Base vs DOMINANT difference (R1) are the ladder contrasts with verdict effect. If no step
+    is an effect and R1 is practically equivalent or undetermined, the paper states that the DLG-specific components did not change detection
+    quality measurably. Results are reported whatever their direction, including "DLG-Base adds nothing beyond depth".
+missing_data:
+  cell: Every (graph, variant, seed) keeps a result.json with its status (success, GPU_OOM, ERROR, HOST_OOM, CRASH, TIMEOUT_OBSERVED). Failures
+    are not retried with a different configuration.
+  concurrency: A failure caused by another GPU job running at the same time is archived as attempt1_* and the cell is re-run alone; both records
+    are kept and disclosed.
+  process_death: A cell whose process dies is restarted once; a second death records the observed status.
+  graph_variant_mean: needs >= 3 successful seeds; otherwise the graph is dropped from every contrast involving that variant and listed as dropped
+  caps: 8 h wall clock per graph process; host RAM 17 GiB (+6 GiB swap) per graph process via systemd-run; whole D3 budget 24 GPU-h (expected
+    6-9 h)
+execution_plan: 'Step 0 (before freeze): equivalence tests + label-free synthetic smoke test. Step 1: freeze this protocol. Step 2: drive all
+  18 graphs in the listed order (small graphs first, Reddit-Syn last among primary, then the real-label graphs) under a host-RAM cap, hourly progress
+  reports. Step 3: summarize, analyze, figure.'
