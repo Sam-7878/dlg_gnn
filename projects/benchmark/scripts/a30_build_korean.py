@@ -27,14 +27,15 @@ import zipfile
 from pathlib import Path
 
 from a29_build_manuscript import STEM, TITLE
-from a29_common import FREEZE_DATE, PAPER_OUT, REV, ROOT
+from a29_common import EVIDENCE_TAG, FREEZE_DATE, PAPER_OUT, REV, ROOT
 
 HERE = Path(__file__).resolve().parent
 KO = PAPER_OUT / 'korean'
 SRC = KO / 'src'
 BUILD = KO / 'build'
 FONTS = {'HANBatang.ttf': Path('/mnt/c/Windows/Fonts/HANBatang.ttf'), 'HANBatangB.ttf': Path('/mnt/c/Windows/Fonts/HANBatangB.ttf')}
-KO_TITLE = '사기 및 사이버보안을 위한 그래프 이상 탐지: 탐지 품질과 GPU 메모리 실행 가능성에 대한 교차 도메인 벤치마크'
+KO_TITLE = ('비지도 DLG-GNN을 이용한 그래프 이상 탐지: 정확한 메모리 절약 학습, 구성요소 분석, 교차 도메인 평가' if REV >= 'a31' else
+            '사기 및 사이버보안을 위한 그래프 이상 탐지: 탐지 품질과 GPU 메모리 실행 가능성에 대한 교차 도메인 벤치마크')
 FLOAT_RE = re.compile(r'\\begin\{(table|figure)\*?\}.*?\\end\{\1\*?\}', re.S)
 
 
@@ -71,7 +72,8 @@ def korean_preamble(pre):
     title = '\\title{' + TITLE + '}'
     assert title in pre
     pre = pre.replace(title, '\\title{' + KO_TITLE + '\\\\[4pt]{\\large\\normalfont (영문 원제: ' + TITLE + ')}}')
-    pre = pre.replace('\\date{\\today}', '\\date{한국어 참고 번역본 --- 영문판 ' + REV.upper() + ' (' + FREEZE_DATE + ' 동결) 기준}')
+    state = '동결' if REV < 'a31' else '검토본'
+    pre = pre.replace('\\date{\\today}', '\\date{한국어 참고 번역본 --- 영문판 ' + REV.upper() + ' (' + FREEZE_DATE + ' ' + state + ') 기준}')
     pre += ('\\directlua{require("kofont")}\n'
             '\\AtBeginDocument{\\fontencoding{OT1}\\selectfont}\n'
             '\\linespread{1.15}\\setlength{\\emergencystretch}{3em}\\sloppy\n'
@@ -88,6 +90,8 @@ def korean_preamble(pre):
 def main():
     stem, pre, en_prose, floats = split_english()
     ko = ''.join((SRC / f'ko_body_{i}.tex').read_text() for i in (1, 2, 3, 4))
+    ko = ko.replace('@@EVIDENCE_TAG@@', EVIDENCE_TAG)  # release tag filled at build time (A31)
+    assert '@@' not in ko
     marks = re.findall(r'\[\[FLOAT(\d+)\]\]', ko)
     assert [int(m) for m in marks] == list(range(1, len(floats) + 1)), (len(marks), len(floats))
     ko_prose = re.sub(r'\[\[FLOAT\d+\]\]', '', ko)

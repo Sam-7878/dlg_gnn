@@ -28,10 +28,11 @@ GPU_3090 = 'GPU-ab53069a-3217-ee09-80f8-748b5fdbd156'
 SEEDS = [42, 43, 44, 45, 46]
 MODELS7 = ['DOMINANT', 'AnomalyDAE', 'CoLA', 'GADNR', 'OCGNN', 'DLG-Base', 'DLG-Aug']
 
-# Manuscript release (A30): text, build and sign-off only; the A29 data in results/a29 is unchanged.
+# Manuscript release (A31): DLG-GNN validation paper (restructured text, D1-D3 results); the A29 data in results/a29 is unchanged.
+# A30 (REV 'a30', FREEZE_DATE '2026-12-04') is superseded and was never signed. To rebuild it, set those two values back.
 # FREEZE_DATE fixes the PDF date (SOURCE_DATE_EPOCH), zip timestamps and the evidence tag name; change it on the day of a new freeze.
-REV = 'a30'
-FREEZE_DATE = '2026-12-04'
+REV = 'a31'
+FREEZE_DATE = '2026-12-07'  # draft date for the professor's review build; set to the real A31 freeze day before freezing
 EVIDENCE_TAG = f'benchmark-{REV}-evidence-{FREEZE_DATE}-r1'
 PAPER_OUT = ROOT / 'projects/benchmark/papers' / REV            # built manuscripts of this release
 PUB_OUT = ROOT / 'projects/benchmark/publication' / REV        # QA, hash lists, sign-off of this release

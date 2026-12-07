@@ -21,7 +21,7 @@ import datetime
 from a29_common import EVIDENCE_TAG, FREEZE_DATE, PAPER_OUT, PUB_OUT, REV, ROOT, dump
 
 PAPER = ROOT / 'projects/benchmark/papers'
-TPL = PAPER / 'a29/template'
+TPL = PAPER / ('a31/template' if REV >= 'a31' else 'a29/template')
 A28 = PAPER / 'a28/applsci/DLG-Benchmark_A28_AppliedSciences.tex'
 A28P = PAPER / 'a28/preprints/DLG-Benchmark_A28_Preprints.tex'
 A28ZIP = PAPER / 'a28/applsci/source_bundle.zip'
@@ -30,7 +30,9 @@ EPOCH = str(int(_FD.timestamp()))  # freeze date 00:00 UTC: PDF date, header and
 ZIPDATE = (_FD.year, _FD.month, _FD.day, 0, 0, 0)
 STEM = 'DLG-Benchmark_' + REV.upper() + '_{}'
 
-TITLE = 'Graph Anomaly Detection for Fraud and Cybersecurity: A Cross-Domain Benchmark of Detection Quality and GPU Memory Feasibility'
+TITLE = ('Unsupervised DLG-GNN for Graph Anomaly Detection: Exact Memory-Saving Training, Component Analysis and Cross-Domain Evaluation'
+         if REV >= 'a31' else
+         'Graph Anomaly Detection for Fraud and Cybersecurity: A Cross-Domain Benchmark of Detection Quality and GPU Memory Feasibility')
 
 
 def a28_table(label, tex=None):
@@ -188,27 +190,42 @@ def submission_docs(nums):
 
 def portal_metadata(nums):
     """Entry sheet for SuSy and Preprints.org (title, authors, abstract, summary, keywords), regenerated with every build."""
-    import a29_numbers
     abstract = plain(fill(nums['ABSTRACT'], nums))
     old = (PAPER / 'a29' / 'A29_PORTAL_METADATA.md').read_text()
     authors = old[old.index('## Authors'):old.index('## Abstract')]
-    summary = (abstract + ' This version adds separate extension studies that do not change the primary results: a real-scale '
-               'check of the memory-saving loss against the standard dense loss, a GPU-memory sweep up to 200,000 nodes, checks and '
-               'equal-budget tuning of the weakest baselines, an uncapped retry of the GADNR cells, five further graphs with real '
-               'anomaly labels, and supervised reference lines. Failed runs are reported with their cause rather than removed.')
-    kw = a29_numbers.KEYWORDS.rstrip('.').replace('; ', ', ')
+    if REV >= 'a31':
+        summary = (abstract + ' The paper tests whether the authors\' earlier supervised DLG-GNN design carries over to unsupervised, '
+                   'node-level detection on full-size graphs from several domains. It adds an exact memory-saving reconstruction loss, '
+                   'a pre-registered ablation that isolates each DLG component, and usage guidelines. The frozen primary benchmark '
+                   'results are unchanged; failed runs are reported with their cause rather than removed.')
+        deadline = '20 June 2027 (extended; see publication/a31/A31_SUBMISSION_RECEIPTS.md)'
+    else:
+        summary = (abstract + ' This version adds separate extension studies that do not change the primary results: a real-scale '
+                   'check of the memory-saving loss against the standard dense loss, a GPU-memory sweep up to 200,000 nodes, checks and '
+                   'equal-budget tuning of the weakest baselines, an uncapped retry of the GADNR cells, five further graphs with real '
+                   'anomaly labels, and supervised reference lines. Failed runs are reported with their cause rather than removed.')
+        deadline = '31 December 2026'
+    kw = numbers_module().KEYWORDS.rstrip('.').replace('; ', ', ')
     name = f'{REV.upper()}_PORTAL_METADATA.md'
     (PAPER_OUT / name).write_text(
         f'# {REV.upper()} Portal Entry Sheet (MDPI SuSy & Preprints.org)\n\n## Article Title\n\n{TITLE}\n\n{authors}'
         f'## Abstract for Applied Sciences SuSy and Preprints.org\n\n{abstract}\n\n## Editorial Office summary\n\n{summary}\n\n'
         '## Special Issue\n\nApplied Sciences, Special Issue "Machine Learning and Its Application for Anomaly Detection" '
-        f'(C67H3U9QGT); deadline 31 December 2026.\n\n## Keywords\n\n{kw}\n\nFunding identifier: `IITP-2026-RS-2021-II211835`.\n')
+        f'(C67H3U9QGT); deadline {deadline}.\n\n## Keywords\n\n{kw}\n\nFunding identifier: `IITP-2026-RS-2021-II211835`.\n')
     return {name: str((PAPER_OUT / name).relative_to(ROOT))}
+
+
+def numbers_module():
+    if REV >= 'a31':
+        import a31_numbers as mod
+    else:
+        import a29_numbers as mod
+    return mod
 
 
 def main(compile_pdf=True, final=False):
     import a29_numbers
-    nums, sections, tables, appendix, figures = a29_numbers.build_all()
+    nums, sections, tables, appendix, figures = numbers_module().build_all()
     if a29_numbers.PENDING:
         print('PENDING items:', *sorted(set(a29_numbers.PENDING)), sep='\n  ', flush=True)
         if final:

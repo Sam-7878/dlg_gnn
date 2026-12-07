@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-12-07T08:00:55Z",
+  "source": "export.arxiv.org API (generic User-Agent)",
+  "entries": {
+    "kipf2017gcn": {
+      "arxiv": "1609.02907",
+      "title_match": true,
+      "authors": "Kipf, Welling"
+    },
+    "brody2022gatv2": {
+      "arxiv": "2105.14491",
+      "title_match": true,
+      "authors": "Brody, Alon, Yahav"
+    },
+    "xu2018jk": {
+      "arxiv": "1806.03536",
+      "title_match": true,
+      "authors": "Xu, Li, Tian, Sonobe, Kawarabayashi, Jegelka"
+    }
+  },
+  "note": "Only the three references added in A31 were checked; the other 56 entries are unchanged from A29 (results/a29/references/reference_check.json)."
+}

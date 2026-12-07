@@ -1,0 +1,25 @@
+{
+  "release": "a31",
+  "freeze_date": "2026-12-07",
+  "source_date_epoch": "1796601600",
+  "final": false,
+  "pending": [],
+  "abstract_words": 200,
+  "submission_docs": {
+    "COVER_LETTER_A31.md": "projects/benchmark/papers/a31/COVER_LETTER_A31.md",
+    "SI_EDITOR_INQUIRY_A31.md": "projects/benchmark/papers/a31/SI_EDITOR_INQUIRY_A31.md",
+    "A31_PORTAL_METADATA.md": "projects/benchmark/papers/a31/A31_PORTAL_METADATA.md"
+  },
+  "applsci": {
+    "pdf_sha256": "d3ed335f34a7c297e5d4ef42257d0533e5c5fb946b18274cbb4ebe5cd0945441",
+    "byte_identical_rebuilds": true,
+    "warnings": [],
+    "pages": 41
+  },
+  "preprints": {
+    "pdf_sha256": "536d06f7a03fccb5f5aead0a21de86a03da3f73c29b31926bca1483c3b6531a2",
+    "byte_identical_rebuilds": true,
+    "warnings": [],
+    "pages": 45
+  }
+}
